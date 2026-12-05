@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ALDRIC / IN PROGRESS.
 
-## Getting Started
+A personal digital universe, editorial lab notebook, and living archive for **Aldric Liew** — built with **Next.js (App Router)**, **React**, **TypeScript**, and **Tailwind CSS**.
 
-First, run the development server:
+## The 6 Interconnected Spaces
+
+| Space | Route | Purpose |
+| :--- | :--- | :--- |
+| **01 · The Front Desk** | `/` | Modular Swiss bento dashboard, 5 identity facets, Currently snapshot, interactive Project ↔ Domain Constellation, and live previews. |
+| **02 · The Workshop** | `/workshop` & `/workshop/[slug]` | Filterable projects, experiments, and concepts with individual 10-part deep-dive build logs. |
+| **03 · The Archive** | `/archive` | Archival catalogue of Academic, Professional Exposure, Leadership, and verified Achievements. |
+| **04 · The Rabbit Hole** | `/rabbit-hole` | Research notebook organised by shelf (`Currently Exploring`, `Deep Dives`, `Interesting Discoveries`, `Questions Worth Investigating`, `Things I Want to Build`). |
+| **05 · The Field Notes** | `/notes` & `/notes/[slug]` | Markdown-powered journal with search, categories, tags, reading time, progress bar, and automatic Related Notes. |
+| **06 · Currently** | `/currently` | Manually maintained shelves for **Building**, **Learning**, **Exploring**, **Thinking**, and **Reading**. |
+| **Contact & Colophon** | `/contact` | Email with one-click copy, GitHub, LinkedIn, SourceFoods, and site colophon. |
+
+### Interactive Quirks & Shortcuts
+
+- **`⌘K` / `Ctrl+K`**: Open the global Command Palette to jump across spaces, projects, notes, rabbit holes, or toggle themes.
+- **`Random Rabbit Hole`**: Teleport to a surprise project, note, or research curiosity.
+- **`?`**: Open the Keyboard Shortcuts & Quirks overlay.
+- **Hidden Studio Marginalia**: Click the `IN PROGRESS.` stamp in the desktop workspace rail.
+
+---
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Quality Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Maintaining & Expanding Content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All public content is cleanly separated from presentation so the site stays effortless to maintain and ready for future expansion (PKM sync, AI search over published notes, etc.):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Content | File |
+| :--- | :--- |
+| Identity, spaces nav, email, social links | `src/data/site.ts` |
+| Workshop projects (10-part logs) & graph domains | `src/data/workshop.ts` |
+| Archive entries (Academic, Exposure, Leadership, Achievements) | `src/data/archive.ts` |
+| Rabbit Hole research notebook entries | `src/data/rabbit-hole.ts` |
+| Currently shelves (Building, Learning, Exploring, Thinking, Reading) | `src/data/currently.ts` |
+| Field Notes articles (Markdown + YAML frontmatter) | `src/content/notes/*.md` |
 
-## Deploy on Vercel
+### Adding a New Field Note
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Create a new `.md` file inside `src/content/notes/`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```markdown
+---
+title: "Your Note Title"
+date: "2026-12-10"
+category: "Cybersecurity & GRC"
+tags: ["Cybersecurity", "GRC", "Systems Thinking"]
+summary: "A concise one-sentence summary shown on the Field Notes index."
+---
+
+Write your note in standard Markdown here.
+```
+
+Reading time, tag filtering, related-article matching, static generation, and `sitemap.xml` update automatically.
+
+---
+
+## Pre-Launch Checklist
+
+1. Replace the placeholder email in `src/data/site.ts` (`siteConfig.email`) and set `isPlaceholder: false`.
+2. Replace the placeholder LinkedIn URL in `src/data/site.ts` (`siteConfig.socialLinks`) and set `isPlaceholder: false`.
+3. Optionally add certificate links (`certificateUrl`) in `src/data/archive.ts`.
+4. Set `NEXT_PUBLIC_SITE_URL` in your hosting environment to your live domain (e.g., `https://aldricliew.com`).
+
+---
+
+## Deployment (Zero-Cost Recommended: Vercel)
+
+1. Push this directory to a GitHub repository.
+2. Import the repository at [vercel.com](https://vercel.com) (Hobby free tier) — Next.js is auto-detected.
+3. Add environment variable `NEXT_PUBLIC_SITE_URL=https://your-domain.com` and click **Deploy**.
+4. To connect a custom domain, add it under **Settings → Domains** in Vercel and configure the `A` (`76.76.21.21`) and `CNAME` (`cname.vercel-dns.com`) records at your registrar.
